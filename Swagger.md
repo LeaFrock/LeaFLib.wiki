@@ -24,4 +24,5 @@
                 Array.Empty<string>()
             }
         });
+    }
 ```
