@@ -1,0 +1,43 @@
+### Scripts
+
+```bat
+
+@echo off
+ 
+:: 设置包ID
+set pack_id=MyPackage
+:: 修改并确认打包版本
+set pack_ver=1.0.0
+ 
+set pack_name=%pack_id%.%pack_ver%.nupkg
+echo Target Nuget package is %pack_name%
+ 
+set api_key=xxx
+set manage_uri=https://nuget.xxx.com/v3/index.json
+set nuget_dir=%cd%
+ 
+:: echo %nuget_dir%
+ 
+cd ..
+set proj_dir=%cd%
+:: echo %proj_dir%
+cd %nuget_dir%
+:: echo %cd%
+ 
+::本地打包
+ 
+echo PACK
+msbuild %proj_dir%\%pack_id%.csproj -t:pack -p:Configuration=Release;PackageOutputPath=%nuget_dir%
+ 
+::上传
+ 
+echo UPLOAD
+if exist %pack_name% (
+    dotnet nuget push %pack_name% -k %api_key% -s %manage_uri%
+) else (
+    echo "Target Nuget package %pack_name% not found"
+)
+
+pause
+
+```
