@@ -47,3 +47,22 @@ if exist %pack_name% (
 pause
 
 ```
+
+### Nuget delete
+
+```bat
+
+@echo off
+
+set pack_id=MyPackage
+set api_key=xxx
+set manage_uri=https://xxx.com/v3/index.json
+set pack_vers=1.0.0,1.0.1
+
+for %%v in (%pack_vers%) do (
+   dotnet nuget delete %pack_id% %%v --non-interactive -k %api_key% -s %manage_uri%
+)
+
+pause
+
+```
