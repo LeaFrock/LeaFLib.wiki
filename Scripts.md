@@ -1,7 +1,9 @@
 ### NET Framework nuget pack
 
 https://learn.microsoft.com/zh-cn/visualstudio/ide/reference/command-prompt-powershell
+
 https://learn.microsoft.com/zh-cn/nuget/consume-packages/migrate-packages-config-to-package-reference
+
 https://learn.microsoft.com/zh-cn/nuget/create-packages/creating-a-package-msbuild
 
 ```bat
