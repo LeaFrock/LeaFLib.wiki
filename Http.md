@@ -1,7 +1,7 @@
 ## File download
 
 ```csharp
-        internal string BuildContentDisposition(int type, string file)
+        public static string BuildContentDisposition(int type, string file)
         {
             StringBuilder sb = type switch
             {
