@@ -1,3 +1,7 @@
+### Central Package Management
+
+https://devblogs.microsoft.com/nuget/introducing-central-package-management/
+
 ### NET Framework nuget pack
 
 https://learn.microsoft.com/zh-cn/visualstudio/ide/reference/command-prompt-powershell
