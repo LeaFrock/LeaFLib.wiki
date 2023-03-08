@@ -1,5 +1,7 @@
 ### Central Package Management
 
+https://learn.microsoft.com/zh-cn/nuget/consume-packages/central-package-management 
+
 https://devblogs.microsoft.com/nuget/introducing-central-package-management/
 
 ### NET Framework nuget pack
