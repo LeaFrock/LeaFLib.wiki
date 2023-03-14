@@ -1,0 +1,34 @@
+### Read string from request body
+
+```csharp
+[HttpPost]
+[Consumes("text/plain")]
+public async Task<IActionResult> Read([FromBody] string data)
+{
+    return Ok(data);
+}
+```
+Need an input formatter.
+
+```csharp
+    public sealed class TextPlainInputFormatter : TextInputFormatter
+    {
+        public TextPlainInputFormatter()
+        {
+            SupportedMediaTypes.Add("text/plain");
+            SupportedEncodings.Add(UTF8EncodingWithoutBOM);
+            SupportedEncodings.Add(UTF16EncodingLittleEndian);
+        }
+
+        protected override bool CanReadType(Type type) => type == typeof(string);
+
+        public override async Task<InputFormatterResult> ReadRequestBodyAsync(InputFormatterContext context, Encoding encoding)
+        {
+            using var streamReader = context.ReaderFactory(context.HttpContext.Request.Body, encoding);
+            var data = await streamReader.ReadToEndAsync();
+            return InputFormatterResult.Success(data);
+        }
+    }
+```
+And, 
+`builder.Services.AddControllers(p => p.InputFormatters.Add(new TextPlainInputFormatter()));`
