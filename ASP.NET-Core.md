@@ -5,6 +5,7 @@
 [Consumes("text/plain")]
 public async Task<IActionResult> Read([FromBody] string data)
 {
+    // do something async
     return Ok(data);
 }
 ```
