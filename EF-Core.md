@@ -17,3 +17,7 @@ https://github.com/dotnet/efcore
                 });
             });
 ```
+
+# Interesting codes
+## IndentedStringBuilder
+https://github.com/dotnet/efcore/blob/main/src/EFCore/Infrastructure/IndentedStringBuilder.cs
