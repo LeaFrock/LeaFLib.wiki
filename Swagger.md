@@ -1,5 +1,6 @@
 # Links
 
+https://github.com/domaindrivendev/Swashbuckle.AspNetCore
 
 # Set Bearer Token Auth
 
@@ -25,4 +26,29 @@
             }
         });
     });
+```
+
+# Other Troubleshootings
+
+## Nested Types
+
+https://github.com/domaindrivendev/Swashbuckle.AspNetCore/issues/1607
+
+https://github.com/domaindrivendev/Swashbuckle.AspNetCore/issues/2394
+
+`opt.CustomSchemaIds(t => t.ToString().Replace('+', '_'));`
+
+## TimeSpan
+
+https://github.com/domaindrivendev/Swashbuckle.AspNetCore/issues/2505
+
+```csharp
+builder.Services.AddSwaggerGen(options =>
+{
+	options.MapType<TimeSpan>(() => new OpenApiSchema
+	{
+		Type = "string",
+		Example = new OpenApiString("00:00:00")
+	});
+});
 ```
