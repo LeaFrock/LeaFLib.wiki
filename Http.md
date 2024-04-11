@@ -22,4 +22,20 @@
 
 ## Edge cases
 
+### TransferEncodingChunked
+
 [HttpClient ignores TransferEncodingChunked = false if content doesn't specify content length](https://github.com/dotnet/runtime/issues/30283)
+
+#### Plan B
+
+```csharp
+        private static MediaTypeHeaderValue DefaultJsonContentType => new("application/json") { CharSet = "utf-8" };
+
+        public static HttpContent CreateJsonContent<TModel>(TModel body)
+        {
+            var bytes = JsonSerializer.SerializeToUtf8Bytes(body);
+            var content = new ByteArrayContent(bytes);
+            content.Headers.ContentType = DefaultJsonContentType;
+            return content;
+        }
+```
