@@ -4,6 +4,20 @@ https://learn.microsoft.com/zh-cn/nuget/consume-packages/central-package-managem
 
 https://devblogs.microsoft.com/nuget/introducing-central-package-management/
 
+### Multiple Target Frameworks
+
+```xml
+  <TargetFrameworks>net6.0;net8.0</TargetFrameworks>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net6.0'">
+  	<PackageReference Include="Microsoft.Extensions.xxx" Version="6.0.32" />
+  </ItemGroup>
+	
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="Microsoft.Extensions.xxx" Version="8.0.7" />
+  </ItemGroup>
+```
+
 ### NET Framework nuget pack
 
 https://learn.microsoft.com/zh-cn/visualstudio/ide/reference/command-prompt-powershell
