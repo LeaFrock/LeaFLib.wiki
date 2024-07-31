@@ -6,6 +6,8 @@ https://devblogs.microsoft.com/nuget/introducing-central-package-management/
 
 ### Multiple Target Frameworks
 
+* Without CPM
+
 ```xml
   <TargetFrameworks>net6.0;net8.0</TargetFrameworks>
 
@@ -16,6 +18,15 @@ https://devblogs.microsoft.com/nuget/introducing-central-package-management/
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
     <PackageReference Include="Microsoft.Extensions.xxx" Version="8.0.7" />
   </ItemGroup>
+```
+
+* With CPM
+
+```xml
+    <PackageVersion Include="Microsoft.Extensions.xxx">
+      <Version Condition="'$(TargetFramework)' == 'net6.0'">6.0.32</Version>
+      <Version Condition="'$(TargetFramework)' == 'net8.0'">8.0.7</Version>
+    </PackageVersion>
 ```
 
 ### NET Framework nuget pack
