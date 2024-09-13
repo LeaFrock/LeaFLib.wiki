@@ -22,8 +22,8 @@
 
 private static readonly JsonSerializerOptions _jsonOpt = new(JsonSerializerDefaults.Web)
 {
-            //Json序列化时避免将C（中）J（日）K（韩）字符转义，以方便阅读
-            Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.CjkUnifiedIdeographs)
+            //Json序列化时避免将C（中）J（日）K（韩）字符以及标点符号转义，以方便阅读
+            Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.CjkUnifiedIdeographs, UnicodeRanges.HalfwidthandFullwidthForms)
 };
 
 ```
