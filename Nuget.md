@@ -1,3 +1,15 @@
+### Change default NuGet package cache
+
+`dotnet nuget locals all --list`
+
+[https://learn.microsoft.com/zh-cn/nuget/consume-packages/managing-the-global-packages-and-cache-folders#viewing-folder-locations](https://learn.microsoft.com/zh-cn/nuget/consume-packages/managing-the-global-packages-and-cache-folders#viewing-folder-locations)
+
+```xml
+  <config>
+  	<add key="globalPackagesFolder" value="D:\Nuget\.nuget\packages" />
+  </config>
+```
+
 ### Central Package Management
 
 https://learn.microsoft.com/zh-cn/nuget/consume-packages/central-package-management 
