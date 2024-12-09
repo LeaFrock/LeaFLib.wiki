@@ -4,7 +4,7 @@
 
 https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/startup
 
-https://learn.microsoft.com/zh-cn/aspnet/core/blazor/host-and-deploy/webassembly#compression
+https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/webassembly#compression
 
 ## Embedded Fonts
 
