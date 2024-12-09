@@ -1,5 +1,9 @@
 # WASM
 
+## Startup
+
+https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/startup
+
 ## Embedded Fonts
 
 In `.csproj`,
