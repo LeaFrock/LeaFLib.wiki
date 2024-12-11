@@ -1,3 +1,50 @@
+# OpenAPI
+
+## Scalar
+
+```csharp
+
+// .NET 9+
+    builder.Services.AddOpenApi(opt =>
+    {
+        opt.AddDocumentTransformer((document, context, cancellationToken) =>
+        {
+            document.Info.Title = "XXX";
+            return Task.CompletedTask;
+        });
+    });
+
+    if (app.Environment.IsDevelopment())
+    {
+        app.MapScalarApiReference(opt =>
+        {
+            opt.EnabledTargets =
+            [
+                ScalarTarget.Http,
+                ScalarTarget.JavaScript,
+                ScalarTarget.CSharp,
+                ScalarTarget.Swift,
+                ScalarTarget.Kotlin,
+                ScalarTarget.Java,
+                ScalarTarget.Python,
+            ];
+            opt
+                // The default CDN is not stable in China.
+                .WithCdnUrl("https://unpkg.com/@scalar/api-reference") // OR: https://cdnjs.webstatic.cn/ajax/libs/scalar-api-reference/1.x.x/standalone.js
+                .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient)
+                .WithDownloadButton(false)
+                .WithEndpointPrefix("openapi/{documentName}")
+                .WithTitle("XXX")
+                .WithDotNetFlag(true)
+                .WithTheme(ScalarTheme.Kepler);
+        });
+        app.MapOpenApi();
+    }
+
+```
+
+# Peanuts
+
 ### Read string from request body
 
 ```csharp
