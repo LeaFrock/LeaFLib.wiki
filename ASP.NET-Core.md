@@ -16,7 +16,7 @@
 
     if (app.Environment.IsDevelopment())
     {
-        app.MapScalarApiReference(opt =>
+        app.MapScalarApiReference("/openapi", opt =>
         {
             opt.EnabledTargets =
             [
@@ -33,7 +33,6 @@
                 .WithCdnUrl("https://unpkg.com/@scalar/api-reference") // OR: https://cdnjs.webstatic.cn/ajax/libs/scalar-api-reference/1.x.x/standalone.js
                 .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient)
                 .WithDownloadButton(false)
-                .WithEndpointPrefix("openapi/{documentName}")
                 .WithTitle("XXX")
                 .WithDotNetFlag(true)
                 .WithTheme(ScalarTheme.Kepler);
