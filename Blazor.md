@@ -6,6 +6,20 @@ https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/startup
 
 https://learn.microsoft.com/en-us/aspnet/core/blazor/host-and-deploy/webassembly#compression
 
+## JsRuntime Extensions
+
+```csharp
+    public static ValueTask<string> ReadTextFromClipboardAsync(this IJSRuntime js)
+    {
+        return js.InvokeAsync<string>("navigator.clipboard.readText");
+    }
+
+    public static ValueTask WriteTextToClipboardAsync(this IJSRuntime js, string text)
+    {
+        return js.InvokeVoidAsync("navigator.clipboard.writeText", text);
+    }
+```
+
 ## Embedded Fonts
 
 In `.csproj`,
