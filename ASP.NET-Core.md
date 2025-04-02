@@ -30,7 +30,8 @@
             ];
             opt
                 // The default CDN is not stable in China.
-                .WithCdnUrl("https://unpkg.com/@scalar/api-reference") // OR: https://cdnjs.webstatic.cn/ajax/libs/scalar-api-reference/1.x.x/standalone.js
+                // Default==>  https://cdn.jsdelivr.net/npm/@scalar/api-reference
+                .WithCdnUrl("https://unpkg.com/@scalar/api-reference@latest/dist/browser/standalone.js") // OR: https://cdnjs.webstatic.cn/ajax/libs/scalar-api-reference/1.x.x/standalone.js
                 .WithDefaultHttpClient(ScalarTarget.CSharp, ScalarClient.HttpClient)
                 .WithDownloadButton(false)
                 .WithTitle("XXX")
