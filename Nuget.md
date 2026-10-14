@@ -35,10 +35,28 @@ https://devblogs.microsoft.com/nuget/introducing-central-package-management/
 * With CPM
 
 ```xml
+ <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+```
+V1:
+```xml
     <PackageVersion Include="Microsoft.Extensions.xxx">
       <Version Condition="'$(TargetFramework)' == 'net6.0'">6.0.32</Version>
       <Version Condition="'$(TargetFramework)' == 'net8.0'">8.0.7</Version>
     </PackageVersion>
+```
+V2:
+```xml
+  <PropertyGroup>
+    <MSDotOldVer>9.0.21</MSDotOldVer>
+    <MSDotNewVer>10.0.13</MSDotNewVer>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(TargetFramework.StartsWith('net9'))">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(MSDotOldVer)" />
+  </ItemGroup>
+  <ItemGroup Condition="$(TargetFramework.StartsWith('net10'))">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(MSDotNewVer)" />
+  </ItemGroup>
 ```
 
 ### NET Framework nuget pack
